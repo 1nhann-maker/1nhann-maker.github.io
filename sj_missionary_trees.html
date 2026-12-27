@@ -1,0 +1,453 @@
+<!DOCTYPE html>
+<html lang="zh-Hant">
+<head>
+<meta charset="utf-8" />
+<meta name="viewport" content="width=device-width, initial-scale=1" />
+<title>耶穌會（SJ）傳教士在組織中的位置 — 樹狀圖（CHCD v3.0.1）</title>
+<style>
+  * { box-sizing: border-box; }
+  body { font-family: -apple-system, BlinkMacSystemFont, "Segoe UI", "Noto Sans TC", "Microsoft JhengHei", sans-serif; margin: 24px; line-height: 1.45; color: #222; background: #f7f9fc; }
+  h1 { margin-bottom: .2em; }
+  .subtitle { color: #555; margin-top: 0; }
+  .source { background: #fff8d6; border: 1px solid #ecd97a; padding: 10px 14px; border-radius: 8px; margin: 16px 0 18px; }
+  .legend { background: #eef4fb; border: 1px solid #d2e0f0; padding: 8px 14px; border-radius: 8px; margin: 12px 0 20px; font-size: .9rem; }
+  .legend span { display: inline-block; margin: 2px 14px 2px 0; }
+  .card { background: #fff; border: 1px solid #dce3ec; border-radius: 10px; padding: 18px 22px; margin: 18px 0; box-shadow: 0 1px 3px rgba(0,0,0,.05); overflow-x: auto; }
+  .card h2 { margin: 0 0 4px; font-size: 1.18rem; }
+  .cid { color: #777; font-weight: normal; font-size: .85em; }
+  .meta { color: #555; font-size: .9rem; margin-bottom: 6px; }
+  .toc a { display: inline-block; margin: 0 10px 6px 0; }
+  code { background: #eef1f5; padding: 1px 4px; border-radius: 4px; }
+  footer { margin-top: 28px; color: #666; font-size: .9rem; }
+
+  /* 垂直樹狀圖：L 型分支連線 */
+  .orgtree ul { list-style: none; margin: 0; padding: 0 0 0 36px; }
+  .orgtree > ul { padding-left: 8px; }
+  .orgtree ul ul { position: relative; }
+  .orgtree ul ul::before {
+    content: ""; position: absolute; left: 12px; top: -6px; bottom: 0;
+    border-left: 2px solid #a9bed6;
+  }
+  .orgtree li { position: relative; padding: 7px 0 7px 16px; }
+  .orgtree ul ul > li::before {
+    content: ""; position: absolute; left: -24px; top: 18px; width: 24px;
+    border-top: 2px solid #a9bed6;
+  }
+  /* 遮掉最後一個分支以下的直線，让主幹止於最後一條橫線（└ 形） */
+  .orgtree ul ul > li:last-child::after {
+    content: ""; position: absolute; left: -25px; top: 20px; bottom: -2px;
+    border-left: 3px solid #fff;
+  }
+  .elabel { display: inline-block; font-family: Consolas, "Courier New", monospace; font-size: .8rem; color: #3f5f85;
+            background: #eef4fc; border: 1px solid #d3e2f4; border-radius: 5px; padding: 1px 7px; margin: 0 0 4px 0; }
+  .branch { display: inline-block; font-weight: 700; font-size: .92rem; color: #2d4f73;
+            background: #dfeaf8; border-radius: 6px; padding: 3px 10px; margin-bottom: 6px; }
+  .box { display: inline-block; min-width: 220px; max-width: 460px; padding: 6px 11px; border-radius: 8px;
+         border: 1.5px solid #c4d4e6; background: #f7fbff; vertical-align: top; }
+  .box .nm { font-weight: 600; }
+  .box .nmeta { font-size: .78rem; color: #667; margin-top: 2px; }
+  .box.core { background: #1f4e79; color: #fff; border-color: #163b5c; }
+  .box.core .cid, .box.core .nmeta { color: #d6e8fa; }
+  .box.unit { background: #eef5ff; border-color: #9fc0e4; }
+  .box.inst { background: #fffaf0; border-color: #e7cfa1; }
+  .box.loc  { background: #f3f3f3; border-color: #d5d5d5; min-width: 170px; }
+  .box.event{ background: #f7f2fb; border-color: #d9c6e6; min-width: 200px; }
+  .box.person { background: #e8f7ec; border-color: #7dc792; }
+  .note { color: #777; font-size: .9rem; font-style: italic; }
+</style>
+</head>
+<body>
+  <h1>耶穌會（SJ）傳教士在組織中的位置（樹狀圖）</h1>
+  <p class="subtitle">以 Johann Adam Schall von Bell（湯若望，P_000322）為範本，選取同屬核心組織 <b>Society of Jesus (SJ, C_000303)</b> 的神父／會士，並按世紀補充代表人物；另附多層隸屬範例 Albert O’Hara (P_025817)。每棵樹以 <b>SJ 為根</b>，依 CHCD 的 <code>PART_OF</code>／<code>PRESENT_AT</code> 關係向下展開，<span style="color:#2e7d47;font-weight:600;">綠色框</span>即該神父在組織中的位置。</p>
+
+  <div class="source">
+    <b>資料來源 / Data source:</b> China Historical Christian Database (CHCD) v3.0.1, <a href="https://chcdatabase.github.io/">https://chcdatabase.github.io/</a> (CC BY 4.0).<br/>
+    <b>資料與關係方向：</b>由 CHCD v3.0.1 <code>chcd_v3.0.1_nodes.csv</code>／<code>chcd_v3.0.1_rels.csv</code>（<code>@</code> 分隔）擷取，<code>:START_ID -[:TYPE]-&gt; :END_ID</code>。<code>PART_OF</code>＝正式隸屬（入會、發願、省會／傳教區成員或派任）；<code>PRESENT_AT</code>＝任職／駐在／參與；<code>LOCATED_IN</code>＝地理位置（灰框，非組織隸屬）。「核心組織」指 Schall (P_000322) 沿 <code>PART_OF</code> 向上追溯所達之頂層：Society of Jesus (SJ, C_000303)。
+  </div>
+
+  <div class="legend">
+    <b>圖例：</b>
+    <span style="color:#1f4e79;font-weight:600;">■ 深藍：核心組織 SJ（樹根）</span>
+    <span style="color:#2d4f73;font-weight:600;">■ 藍：組織單位（省會／傳教區）</span>
+    <span style="color:#8a6d3b;font-weight:600;">■ 黃：任職／駐在機構</span>
+    <span style="color:#2e7d47;font-weight:600;">■ 綠：該位神父</span>
+    <span style="color:#666;font-weight:600;">■ 灰：地理位置</span>
+    <span style="color:#6b4b8a;font-weight:600;">■ 紫：航程事件</span>
+    <br/><span class="elabel">PART_OF / Joined (1611)</span> 連線上方標籤為 relationship type 與年份（空值以「?」表示）。
+  </div>
+
+  <div class="toc"><b>人物索引：</b>
+    <a href="#P_000284">Matteo Ricci 利瑪竇</a>
+    <a href="#P_000988">Giulio Aleni 艾儒略</a>
+    <a href="#P_000322">Johann Adam Schall von Bell 湯若望（範本）</a>
+    <a href="#P_000402">Ferdinand Verbiest 南懷仁</a>
+    <a href="#P_000246">Dominique Parrenin 巴多明</a>
+    <a href="#P_000298">André Rodrigues</a>
+    <a href="#P_027243">Angelo Zottoli 晁德蒞</a>
+    <a href="#P_026179">Pierre Teilhard de Chardin 德日進</a>
+    <a href="#P_025817">Albert O’Hara（多層隸屬範例）</a>
+  </div>
+
+  <!-- 1. Ricci -->
+  <section class="card" id="P_000284">
+    <h2>Matteo Ricci（利瑪竇） <span class="cid">P_000284</span></h2>
+    <div class="meta">Person | Italy | 1552–1610 | SJ 入會 1571</div>
+    <div class="orgtree"><ul><li>
+      <div class="box core">Society of Jesus（耶穌會） <span class="cid">C_000303</span><div class="nmeta">核心組織 · 樹根</div></div>
+      <ul>
+        <li><div class="branch">A. 正式隸屬（PART_OF）</div>
+          <ul>
+            <li><div class="elabel">PART_OF / Joined (1571)</div><div class="box person">👤 Matteo Ricci <span class="cid">P_000284</span><div class="nmeta">Italy · 1552–1610</div></div></li>
+            <li><div class="elabel">PART_OF / Professed of Four Vows (1596)</div><div class="box person">👤 Matteo Ricci <span class="cid">P_000284</span><div class="nmeta">Italy · 1552–1610</div></div></li>
+            <li><div class="elabel">PART_OF / Part of</div>
+              <div class="box unit">Vice-Province of China (SJ) <span class="cid">C_009450</span><div class="nmeta">Administrative Subunit/Geographic Division</div></div>
+              <ul><li><div class="elabel">PART_OF / Superior (1597–1610)</div><div class="box person">👤 Matteo Ricci <span class="cid">P_000284</span><div class="nmeta">擔任 Superior</div></div></li></ul>
+            </li>
+          </ul>
+        </li>
+        <li><div class="branch">B. 任職／駐在（PRESENT_AT）</div>
+          <ul>
+            <li><div class="elabel">PART_OF / Mission of</div>
+              <div class="box unit">Macao Mission (SJ) <span class="cid">N_03112</span><div class="nmeta">Ecclesial/Mission</div></div>
+              <ul><li><div class="elabel">PRESENT_AT / Present at (1582)</div><div class="box person">👤 Matteo Ricci <span class="cid">P_000284</span></div></li></ul>
+            </li>
+            <li><div class="elabel">PART_OF / Mission of</div>
+              <div class="box unit">Canton Mission (SJ) <span class="cid">N_00213</span><div class="nmeta">Ecclesial/Mission</div></div>
+              <ul><li><div class="elabel">PRESENT_AT / Present at (1583)</div><div class="box person">👤 Matteo Ricci <span class="cid">P_000284</span></div></li></ul>
+            </li>
+            <li><div class="elabel">PART_OF / Mission of</div>
+              <div class="box unit">Tchao-k'ing Mission (SJ)（肇慶） <span class="cid">N_04918</span><div class="nmeta">Ecclesial/Mission</div></div>
+              <ul><li><div class="elabel">PRESENT_AT / Present at (1583)</div><div class="box person">👤 Matteo Ricci <span class="cid">P_000284</span></div></li></ul>
+            </li>
+            <li><div class="elabel">PRESENT_AT / Present at (1589)</div>
+              <div class="box inst">Chao-tcheou Residence <span class="cid">N_00467</span><div class="nmeta">Ecclesial/Residence · 未追得向上 SJ PART_OF 鏈</div></div>
+              <ul><li><div class="box person">👤 Matteo Ricci <span class="cid">P_000284</span></div></li></ul>
+            </li>
+            <li><div class="elabel">PART_OF / Mission of</div>
+              <div class="box unit">Nankin Mission (SJ)（南京） <span class="cid">N_03298</span><div class="nmeta">Ecclesial/Mission</div></div>
+              <ul><li><div class="elabel">PRESENT_AT / Present at (1595), (1599)</div><div class="box person">👤 Matteo Ricci <span class="cid">P_000284</span></div></li></ul>
+            </li>
+            <li><div class="elabel">PART_OF / Mission of</div>
+              <div class="box unit">Nan-tch'ang Mission (SJ)（南昌） <span class="cid">N_03384</span><div class="nmeta">Ecclesial/Mission</div></div>
+              <ul><li><div class="elabel">PRESENT_AT / Present at (1596–1598)</div><div class="box person">👤 Matteo Ricci <span class="cid">P_000284</span></div></li></ul>
+            </li>
+            <li><div class="elabel">PART_OF / Mission of</div>
+              <div class="box unit">Peking Mission (SJ)（北京） <span class="cid">N_03653</span><div class="nmeta">Ecclesial/Mission</div></div>
+              <ul><li><div class="elabel">PRESENT_AT / Present at (1601)</div><div class="box person">👤 Matteo Ricci <span class="cid">P_000284</span></div></li></ul>
+            </li>
+          </ul>
+        </li>
+        <li><div class="branch">C. 航程事件（PRESENT_AT / Passenger，非組織）</div>
+          <ul>
+            <li><div class="elabel">PRESENT_AT / Passenger (1578)</div><div class="box event">Voyage of the S. Luis (1578) <span class="cid">E_00068</span></div></li>
+            <li><div class="elabel">PRESENT_AT / Passenger (1609)</div><div class="box event">Voyage of the Nuestra Senora da Piedade (1609) <span class="cid">E_00034</span></div></li>
+          </ul>
+        </li>
+      </ul>
+    </li></ul></div>
+  </section>
+
+  <!-- 2. Aleni -->
+  <section class="card" id="P_000988">
+    <h2>Giulio Aleni（艾儒略） <span class="cid">P_000988</span></h2>
+    <div class="meta">Person | Italy | 1582–1649 | 晉鐸約 1608 | SJ 入會 1600</div>
+    <div class="orgtree"><ul><li>
+      <div class="box core">Society of Jesus（耶穌會） <span class="cid">C_000303</span><div class="nmeta">核心組織 · 樹根</div></div>
+      <ul>
+        <li><div class="branch">A. 正式隸屬（PART_OF）</div>
+          <ul>
+            <li><div class="elabel">PART_OF / Joined (1600)</div><div class="box person">👤 Giulio Aleni <span class="cid">P_000988</span><div class="nmeta">Italy · 1582–1649</div></div></li>
+            <li><div class="elabel">PART_OF / Professed Vows (1624)</div><div class="box person">👤 Giulio Aleni <span class="cid">P_000988</span></div></li>
+            <li><div class="elabel">PART_OF / Part of</div>
+              <div class="box unit">Vice-Province of China (SJ) <span class="cid">C_009450</span><div class="nmeta">Administrative Subunit/Geographic Division</div></div>
+              <ul><li><div class="elabel">PART_OF / Vice-Provincial of Southern China (1641–1649)</div><div class="box person">👤 Giulio Aleni <span class="cid">P_000988</span></div></li></ul>
+            </li>
+          </ul>
+        </li>
+        <li><div class="branch">B. 任職／駐在（PRESENT_AT）</div>
+          <ul>
+            <li><div class="elabel">PART_OF / Mission of</div>
+              <div class="box unit">Macao Mission (SJ) <span class="cid">N_03112</span></div>
+              <ul><li><div class="elabel">PRESENT_AT / Present at (1610)</div><div class="box person">👤 Giulio Aleni <span class="cid">P_000988</span></div></li></ul>
+            </li>
+            <li><div class="elabel">PART_OF / Mission of</div>
+              <div class="box unit">Peking Mission (SJ) <span class="cid">N_03653</span></div>
+              <ul><li><div class="elabel">PRESENT_AT / Present at (1613)</div><div class="box person">👤 Giulio Aleni <span class="cid">P_000988</span></div></li></ul>
+            </li>
+            <li><div class="elabel">PART_OF / Mission of</div>
+              <div class="box unit">K'ai-fong Mission (SJ)（開封） <span class="cid">N_02237</span></div>
+              <ul><li><div class="elabel">PRESENT_AT / Present at</div><div class="box person">👤 Giulio Aleni <span class="cid">P_000988</span></div></li></ul>
+            </li>
+            <li><div class="elabel">PART_OF / Mission of</div>
+              <div class="box unit">Nankin Mission (SJ)（南京） <span class="cid">N_03298</span></div>
+              <ul><li><div class="elabel">PRESENT_AT / Present at</div><div class="box person">👤 Giulio Aleni <span class="cid">P_000988</span></div></li></ul>
+            </li>
+            <li><div class="elabel">PART_OF / Mission of</div>
+              <div class="box unit">Shanghai Mission (SJ)（上海） <span class="cid">N_04079</span></div>
+              <ul><li><div class="elabel">PRESENT_AT / Present at</div><div class="box person">👤 Giulio Aleni <span class="cid">P_000988</span></div></li></ul>
+            </li>
+            <li><div class="elabel">PRESENT_AT / Founder</div>
+              <div class="box inst">Catholic Community at Chiang-chou <span class="cid">N_00232</span><div class="nmeta">Ecclesial/Church</div></div>
+              <ul><li><div class="box person">👤 Giulio Aleni <span class="cid">P_000988</span></div></li></ul>
+            </li>
+          </ul>
+        </li>
+        <li><div class="branch">C. 航程事件</div>
+          <ul><li><div class="elabel">PRESENT_AT / Passenger (1609)</div><div class="box event">Voyage of the Nuestra Senora da Piedade (1609) <span class="cid">E_00034</span></div></li></ul>
+        </li>
+      </ul>
+    </li></ul></div>
+  </section>
+
+  <!-- 3. Schall (template) -->
+  <section class="card" id="P_000322">
+    <h2>Johann Adam Schall von Bell（湯若望） <span class="cid">P_000322</span> 【範本】</h2>
+    <div class="meta">Person | Germany | 1592–1666 | SJ 入會 1611 · 發願 1628</div>
+    <div class="orgtree"><ul><li>
+      <div class="box core">Society of Jesus（耶穌會） <span class="cid">C_000303</span><div class="nmeta">核心組織 · 樹根</div></div>
+      <ul>
+        <li><div class="branch">A. 正式隸屬（PART_OF）</div>
+          <ul>
+            <li><div class="elabel">PART_OF / Joined (1611)</div><div class="box person">👤 Johann Adam Schall von Bell <span class="cid">P_000322</span><div class="nmeta">Germany · 1592–1666</div></div></li>
+            <li><div class="elabel">PART_OF / Professed of Four Vows (1628)</div><div class="box person">👤 Johann Adam Schall von Bell <span class="cid">P_000322</span></div></li>
+          </ul>
+        </li>
+        <li><div class="branch">B. 任職／駐在（PRESENT_AT）</div>
+          <ul>
+            <li><div class="elabel">PART_OF / Mission of</div>
+              <div class="box unit">Macao Mission (SJ) <span class="cid">N_03112</span><div class="nmeta">Ecclesial/Mission</div></div>
+              <ul><li><div class="elabel">PRESENT_AT / Present at (1619)</div>
+                <div class="box person">👤 Johann Adam Schall von Bell <span class="cid">P_000322</span></div>
+                <ul><li><div class="elabel">LOCATED_IN / Present in</div><div class="box loc">Macau Special Administrative Region <span class="cid">O_20</span><div class="nmeta">地理位置（非組織隸屬）</div></div></li></ul>
+              </li></ul>
+            </li>
+            <li><div class="elabel">PART_OF / Mission of</div>
+              <div class="box unit">Si-ngan Mission (SJ)（西安） <span class="cid">N_04407</span><div class="nmeta">Ecclesial/Mission</div></div>
+              <ul><li><div class="elabel">PRESENT_AT / Present at (1627–1630), (1628)</div>
+                <div class="box person">👤 Johann Adam Schall von Bell <span class="cid">P_000322</span></div>
+                <ul><li><div class="elabel">LOCATED_IN / Present in</div><div class="box loc">Xi'an City <span class="cid">F_215</span><div class="nmeta">地理位置（非組織隸屬）</div></div></li></ul>
+              </li></ul>
+            </li>
+            <li><div class="elabel">PRESENT_AT / President (1644–1666)</div>
+              <div class="box inst">Qing Bureau of Astronomy（清欽天監） <span class="cid">N_03804</span><div class="nmeta">Institution; Scientific · 無向上 SJ PART_OF 鏈</div></div>
+              <ul>
+                <li><div class="box person">👤 Johann Adam Schall von Bell <span class="cid">P_000322</span></div></li>
+                <li><div class="elabel">LOCATED_IN / Present in</div><div class="box loc">Dongcheng District（東城區）, Beijing <span class="cid">Y_2502</span><div class="nmeta">地理位置（非組織隸屬）</div></div></li>
+              </ul>
+            </li>
+          </ul>
+        </li>
+        <li><div class="branch">C. 航程事件</div>
+          <ul><li><div class="elabel">PRESENT_AT / Passenger (1618)</div><div class="box event">Voyage of the S. Carlos (1618) <span class="cid">E_00053</span></div></li></ul>
+        </li>
+      </ul>
+    </li></ul></div>
+  </section>
+
+  <!-- 4. Verbiest -->
+  <section class="card" id="P_000402">
+    <h2>Ferdinand Verbiest（南懷仁） <span class="cid">P_000402</span></h2>
+    <div class="meta">Person | Belgium | 1623–1688 | SJ 入會 1641 · 發願 1659</div>
+    <div class="orgtree"><ul><li>
+      <div class="box core">Society of Jesus（耶穌會） <span class="cid">C_000303</span><div class="nmeta">核心組織 · 樹根</div></div>
+      <ul>
+        <li><div class="branch">A. 正式隸屬（PART_OF）</div>
+          <ul>
+            <li><div class="elabel">PART_OF / Joined (1641)</div><div class="box person">👤 Ferdinand Verbiest <span class="cid">P_000402</span><div class="nmeta">Belgium · 1623–1688</div></div></li>
+            <li><div class="elabel">PART_OF / Professed of Four Vows (1659)</div><div class="box person">👤 Ferdinand Verbiest <span class="cid">P_000402</span></div></li>
+            <li><div class="elabel">PART_OF / Part of</div>
+              <div class="box unit">Vice-Province of China (SJ) <span class="cid">C_009450</span></div>
+              <ul><li><div class="elabel">PART_OF / Vice-Provincial (1676–1680)</div><div class="box person">👤 Ferdinand Verbiest <span class="cid">P_000402</span></div></li></ul>
+            </li>
+          </ul>
+        </li>
+        <li><div class="branch">B. 任職／駐在（PRESENT_AT）</div>
+          <ul>
+            <li><div class="elabel">PART_OF / Mission of</div>
+              <div class="box unit">Macao Mission (SJ) <span class="cid">N_03112</span></div>
+              <ul><li><div class="elabel">PRESENT_AT / Present at (1658), (1659)</div><div class="box person">👤 Ferdinand Verbiest <span class="cid">P_000402</span></div></li></ul>
+            </li>
+            <li><div class="elabel">PART_OF / Mission of</div>
+              <div class="box unit">Si-ngan Mission (SJ)（西安） <span class="cid">N_04407</span></div>
+              <ul><li><div class="elabel">PRESENT_AT / Present at (1659)</div><div class="box person">👤 Ferdinand Verbiest <span class="cid">P_000402</span></div></li></ul>
+            </li>
+            <li><div class="elabel">PART_OF / Mission of</div>
+              <div class="box unit">Peking Mission (SJ) <span class="cid">N_03653</span></div>
+              <ul><li><div class="elabel">PRESENT_AT / Present at (1660)</div><div class="box person">👤 Ferdinand Verbiest <span class="cid">P_000402</span></div></li></ul>
+            </li>
+            <li><div class="elabel">PRESENT_AT / President (1669)</div>
+              <div class="box inst">Qing Bureau of Mathematics <span class="cid">N_03805</span><div class="nmeta">Institution; Scientific · 無向上 SJ PART_OF 鏈</div></div>
+              <ul><li><div class="box person">👤 Ferdinand Verbiest <span class="cid">P_000402</span></div></li></ul>
+            </li>
+            <li><div class="elabel">PRESENT_AT / President (1669–1688)</div>
+              <div class="box inst">Qing Bureau of Astronomy（清欽天監） <span class="cid">N_03804</span><div class="nmeta">Institution; Scientific</div></div>
+              <ul><li><div class="box person">👤 Ferdinand Verbiest <span class="cid">P_000402</span></div></li></ul>
+            </li>
+            <li><div class="elabel">PRESENT_AT / President (1675)</div>
+              <div class="box inst">Qing Bureau of Public Works <span class="cid">N_03806</span><div class="nmeta">Other/Governmental</div></div>
+              <ul><li><div class="box person">👤 Ferdinand Verbiest <span class="cid">P_000402</span></div></li></ul>
+            </li>
+          </ul>
+        </li>
+        <li><div class="branch">C. 航程事件</div>
+          <ul><li><div class="elabel">PRESENT_AT / Passenger (1657)</div><div class="box event">Voyage of the Bom Jesus da Vidigueira (1657) <span class="cid">E_00003</span></div></li></ul>
+        </li>
+      </ul>
+    </li></ul></div>
+  </section>
+
+  <!-- 5. Parrenin -->
+  <section class="card" id="P_000246">
+    <h2>Dominique Parrenin（巴多明） <span class="cid">P_000246</span></h2>
+    <div class="meta">Person | France | 1665–1741 | SJ 入會 1685 · 發願 1701</div>
+    <div class="orgtree"><ul><li>
+      <div class="box core">Society of Jesus（耶穌會） <span class="cid">C_000303</span><div class="nmeta">核心組織 · 樹根</div></div>
+      <ul>
+        <li><div class="branch">A. 正式隸屬（PART_OF）</div>
+          <ul>
+            <li><div class="elabel">PART_OF / Joined (1685)</div><div class="box person">👤 Dominique Parrenin <span class="cid">P_000246</span><div class="nmeta">France · 1665–1741</div></div></li>
+            <li><div class="elabel">PART_OF / Professed Vows (1701)</div><div class="box person">👤 Dominique Parrenin <span class="cid">P_000246</span></div></li>
+          </ul>
+        </li>
+        <li><div class="branch">B. 任職／駐在（PRESENT_AT）</div>
+          <ul>
+            <li><div class="elabel">PART_OF / Mission of</div>
+              <div class="box unit">Peking Mission (SJ) <span class="cid">N_03653</span><div class="nmeta">Ecclesial/Mission</div></div>
+              <ul><li><div class="elabel">PRESENT_AT / Present at (1701)</div><div class="box person">👤 Dominique Parrenin <span class="cid">P_000246</span></div></li></ul>
+            </li>
+          </ul>
+        </li>
+      </ul>
+    </li></ul></div>
+  </section>
+
+  <!-- 6. Rodrigues -->
+  <section class="card" id="P_000298">
+    <h2>André Rodrigues（安德烈·羅德里格斯） <span class="cid">P_000298</span> 【18世紀代表】</h2>
+    <div class="meta">Person | Portugal | 1729–1796 | SJ 入會 1745</div>
+    <div class="orgtree"><ul><li>
+      <div class="box core">Society of Jesus（耶穌會） <span class="cid">C_000303</span><div class="nmeta">核心組織 · 樹根</div></div>
+      <ul>
+        <li><div class="branch">A. 正式隸屬（PART_OF）</div>
+          <ul>
+            <li><div class="elabel">PART_OF / Joined (1745)</div><div class="box person">👤 André Rodrigues <span class="cid">P_000298</span><div class="nmeta">Portugal · 1729–1796</div></div></li>
+            <li><div class="elabel">PART_OF / Professed of Four Vows (1767)</div><div class="box person">👤 André Rodrigues <span class="cid">P_000298</span></div></li>
+            <li><div class="elabel">PART_OF / Master of Chinese Novices (1767)</div><div class="box person">👤 André Rodrigues <span class="cid">P_000298</span></div></li>
+          </ul>
+        </li>
+        <li><div class="branch">B. 任職／駐在（PRESENT_AT）</div>
+          <ul>
+            <li><div class="elabel">PART_OF / Mission of</div>
+              <div class="box unit">Peking Mission (SJ) <span class="cid">N_03653</span></div>
+              <ul><li><div class="elabel">PRESENT_AT / Astronomer (1759); Present at (1759)</div><div class="box person">👤 André Rodrigues <span class="cid">P_000298</span></div></li></ul>
+            </li>
+            <li><div class="elabel">PRESENT_AT / Present at (1767)</div>
+              <div class="box inst">East Cathedral of Peking（東堂） <span class="cid">N_00983</span><div class="nmeta">Ecclesial/Church</div></div>
+              <ul><li><div class="box person">👤 André Rodrigues <span class="cid">P_000298</span></div></li></ul>
+            </li>
+            <li><div class="elabel">PRESENT_AT / Vice-President (1775)</div>
+              <div class="box inst">Qing Bureau of Mathematics <span class="cid">N_03805</span><div class="nmeta">Institution; Scientific</div></div>
+              <ul><li><div class="box person">👤 André Rodrigues <span class="cid">P_000298</span></div></li></ul>
+            </li>
+            <li><div class="elabel">PRESENT_AT / President (-1796)</div>
+              <div class="box inst">Qing Bureau of Astronomy（清欽天監） <span class="cid">N_03804</span><div class="nmeta">Institution; Scientific</div></div>
+              <ul><li><div class="box person">👤 André Rodrigues <span class="cid">P_000298</span></div></li></ul>
+            </li>
+          </ul>
+        </li>
+      </ul>
+    </li></ul></div>
+  </section>
+
+  <!-- 7. Zottoli -->
+  <section class="card" id="P_027243">
+    <h2>Angelo Zottoli（晁德蒞） <span class="cid">P_027243</span> 【19世紀代表】</h2>
+    <div class="meta">Person | Italy | 1826–1902 | SJ 發願 1859</div>
+    <div class="orgtree"><ul><li>
+      <div class="box core">Society of Jesus（耶穌會） <span class="cid">C_000303</span><div class="nmeta">核心組織 · 樹根</div></div>
+      <ul>
+        <li><div class="branch">A. 正式隸屬（PART_OF）</div>
+          <ul>
+            <li><div class="elabel">PART_OF / Professed of Four Vows (1859)</div><div class="box person">👤 Angelo Zottoli <span class="cid">P_027243</span><div class="nmeta">Italy · 1826–1902</div></div></li>
+            <li><div class="elabel">PART_OF / Part of</div>
+              <div class="box unit">China Province (SJ) <span class="cid">C_009455</span><div class="nmeta">Administrative Subunit/Geographic Division</div></div>
+              <ul><li><div class="elabel">PART_OF / Member (1848–1902)</div><div class="box person">👤 Angelo Zottoli <span class="cid">P_027243</span></div></li></ul>
+            </li>
+            <li><div class="elabel">PART_OF / Part of</div>
+              <div class="box unit">Jiangnan-Nanjing-Shanghai Mission (SJ) <span class="cid">C_009437</span><div class="nmeta">Administrative Subunit/Geographic Division</div></div>
+              <ul><li><div class="elabel">PART_OF / Assigned to (1848–1902)</div><div class="box person">👤 Angelo Zottoli <span class="cid">P_027243</span></div></li></ul>
+            </li>
+          </ul>
+        </li>
+        <li><div class="branch">B. 任職／駐在（PRESENT_AT）</div><div class="note">（此人之 CSV 記錄未見 PRESENT_AT 關係，隸屬以 PART_OF 為主。）</div></li>
+      </ul>
+    </li></ul></div>
+  </section>
+
+  <!-- 8. Teilhard -->
+  <section class="card" id="P_026179">
+    <h2>Pierre Teilhard de Chardin（德日進） <span class="cid">P_026179</span> 【20世紀代表】</h2>
+    <div class="meta">Person | France | 1881–1955 | SJ 發願 1918</div>
+    <div class="orgtree"><ul><li>
+      <div class="box core">Society of Jesus（耶穌會） <span class="cid">C_000303</span><div class="nmeta">核心組織 · 樹根</div></div>
+      <ul>
+        <li><div class="branch">A. 正式隸屬（PART_OF）</div>
+          <ul>
+            <li><div class="elabel">PART_OF / Professed of Four Vows (1918)</div><div class="box person">👤 Pierre Teilhard de Chardin <span class="cid">P_026179</span><div class="nmeta">France · 1881–1955</div></div></li>
+            <li><div class="elabel">PART_OF / Part of</div>
+              <div class="box unit">China Province (SJ) <span class="cid">C_009455</span><div class="nmeta">Administrative Subunit/Geographic Division</div></div>
+              <ul><li><div class="elabel">PART_OF / Member (1923–1933)</div><div class="box person">👤 Pierre Teilhard de Chardin <span class="cid">P_026179</span></div></li></ul>
+            </li>
+            <li><div class="elabel">PART_OF / Part of</div>
+              <div class="box unit">Zhili-Xianxian Mission (SJ)（直隸獻縣） <span class="cid">C_009466</span><div class="nmeta">Administrative Subunit/Geographic Division</div></div>
+              <ul><li><div class="elabel">PART_OF / Assigned to (1923–1933)</div><div class="box person">👤 Pierre Teilhard de Chardin <span class="cid">P_026179</span></div></li></ul>
+            </li>
+          </ul>
+        </li>
+        <li><div class="branch">B. 任職／駐在（PRESENT_AT）</div><div class="note">（此人之 CSV 記錄未見 PRESENT_AT 關係，隸屬以 PART_OF 為主。）</div></li>
+      </ul>
+    </li></ul></div>
+  </section>
+
+  <!-- 9. O'Hara: multi-layer example -->
+  <section class="card" id="P_025817">
+    <h2>Albert R. O’Hara <span class="cid">P_025817</span> 【多層隸屬範例：6 個不同 SJ 組織單位】</h2>
+    <div class="meta">Person | United States of America | 1907–1983 | SJ 發願 1943</div>
+    <div class="orgtree"><ul><li>
+      <div class="box core">Society of Jesus（耶穌會） <span class="cid">C_000303</span><div class="nmeta">核心組織 · 樹根</div></div>
+      <ul>
+        <li><div class="branch">A. 正式隸屬（PART_OF，跨 6 個不同組織節點）</div>
+          <ul>
+            <li><div class="elabel">PART_OF / Professed of Four Vows (1943)</div><div class="box person">👤 Albert R. O’Hara <span class="cid">P_025817</span><div class="nmeta">USA · 1907–1983</div></div></li>
+            <li><div class="elabel">PART_OF / Part of</div>
+              <div class="box unit">China Province (SJ) <span class="cid">C_009455</span></div>
+              <ul><li><div class="elabel">PART_OF / Member (1946–1949); Member (1949)</div><div class="box person">👤 Albert R. O’Hara <span class="cid">P_025817</span></div></li></ul>
+            </li>
+            <li><div class="elabel">PART_OF / Part of</div>
+              <div class="box unit">Jiangnan-Nanjing-Shanghai Mission (SJ) <span class="cid">C_009437</span></div>
+              <ul><li><div class="elabel">PART_OF / Assigned to (1933); Assigned to (1946–1949)</div><div class="box person">👤 Albert R. O’Hara <span class="cid">P_025817</span></div></li></ul>
+            </li>
+            <li><div class="elabel">PART_OF / Part of</div>
+              <div class="box unit">Yangzhou Mission (SJ) <span class="cid">C_009465</span></div>
+              <ul><li><div class="elabel">PART_OF / Assigned to (1933)</div><div class="box person">👤 Albert R. O’Hara <span class="cid">P_025817</span></div></li></ul>
+            </li>
+            <li><div class="elabel">PART_OF / Part of</div>
+              <div class="box unit">Hong Kong Mission (SJ) <span class="cid">C_009459</span></div>
+              <ul><li><div class="elabel">PART_OF / Assigned to (1949)</div><div class="box person">👤 Albert R. O’Hara <span class="cid">P_025817</span></div></li></ul>
+            </li>
+            <li><div class="elabel">PART_OF / Part of</div>
+              <div class="box unit">Taiwan Mission (SJ) <span class="cid">C_009462</span></div>
+              <ul><li><div class="elabel">PART_OF / Assigned to (1949)</div><div class="box person">👤 Albert R. O’Hara <span class="cid">P_025817</span></div></li></ul>
+            </li>
+          </ul>
+        </li>
+      </ul>
+    </li></ul></div>
+  </section>
+
+  <footer>
+    資料來源：China Historical Christian Database (CHCD) v3.0.1 (CC BY 4.0) — https://chcdatabase.github.io/ 。
+    本頁為依 CHCD CSV 資料製作之衍生視覺化，供研究／參考使用。
+  </footer>
+</body>
+</html>
